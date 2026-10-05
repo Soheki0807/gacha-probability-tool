@@ -1,0 +1,9 @@
+bin/
+obj/
+work/
+.env
+.env.*
+*.user
+*.suo
+*.gacha
+settings.json
