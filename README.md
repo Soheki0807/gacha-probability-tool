@@ -17,6 +17,16 @@ dotnet run --project Tests/StatisticsChecks.csproj
 dotnet build GachaProbabilityTool.csproj -c Release
 ```
 
+## Windows向けリリース
+
+`v1.0.0`はWindows x64向けの自己完結型単一exeです。GitHub Releasesからexeまたはzipを取得し、exeを起動してください。.NET 8ランタイムを別途インストールする必要はありません。Jev機能には利用者のAPIキーとインターネット接続が必要です。
+
+同じ形式で再ビルドする場合:
+
+```powershell
+dotnet publish GachaProbabilityTool.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:PublishReadyToRun=false -o work/publish
+```
+
 ## 使い方
 
 1. ガチャ名、総ガチャ回数、カテゴリごとの名称・設定確率（%）・排出数を入力します。必要なら「欲しい」とグループを指定します。

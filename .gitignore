@@ -7,3 +7,4 @@ work/
 *.suo
 *.gacha
 settings.json
+outputs/*.zip
