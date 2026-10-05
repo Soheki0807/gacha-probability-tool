@@ -7,7 +7,7 @@
 - 統計計算とJSON保存・読込の自動検証、Releaseビルドは成功。
 - Jev実通信はAPIキーがないため未検証。
 - 非公開GitHubリポジトリ: https://github.com/hayashi884S/gacha-probability-tool （mainへpush済み）。
-- v1.0.0向けWindows x64自己完結型単一exeをpublish・起動確認済み。GitHub Releaseへの登録状況はリリースページで確認する。
+- v1.0.0のWindows x64自己完結型単一exeとzipをpublish・起動確認後、GitHub Releasesへプレリリースとして登録済み: https://github.com/hayashi884S/gacha-probability-tool/releases/tag/v1.0.0
 
 ## 次にやること
 
