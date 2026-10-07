@@ -9,7 +9,8 @@
 - 非公開GitHubリポジトリ: https://github.com/hayashi884S/gacha-probability-tool （mainへpush済み）。
 - v1.0.0のWindows x64自己完結型単一exeとzipをpublish・起動確認後、GitHub Releasesへプレリリースとして登録済み: https://github.com/hayashi884S/gacha-probability-tool/releases/tag/v1.0.0
 - Windows版にCSV入出力を追加。Web版を`Web/`に追加し、ローカルサーバーで統計・CSV/JSON・Jev判定を利用できる構成にした。Web版はAPIキーを毎回入力し、保存しない。
-- v1.1.0向けにWindows版とローカルWeb版の自己完結型exeをpublish・起動確認済み。CSV往復テストとWeb画面・統計APIの動作確認済み。Release登録予定。
+- v1.1.0のWindows版とローカルWeb版を自己完結型zipでGitHub Releasesへプレリリース登録済み: https://github.com/hayashi884S/gacha-probability-tool/releases/tag/v1.1.0
+- CSV往復テスト、両exeの起動、Web画面・統計APIの動作確認済み。Jevの実通信はAPIキー未提供のため未確認。
 
 ## 次にやること
 
