@@ -4,6 +4,8 @@
 - APIキーをガチャデータ、ログ、Gitに保存しない。
 - API仕様の変更はTypeSafe公式資料を確認する。
 - `Tests/StatisticsChecks.csproj` とReleaseビルドを検証する。
+- Web版も統計計算は共有のC# `StatisticsService` を呼ぶ。ブラウザにはAPIキーを保存しない。
+- CSV列はWindows版・Web版で同じ構成にし、相互読込を確認する。
 
 ## Notion開発管理の同期（必須）
 

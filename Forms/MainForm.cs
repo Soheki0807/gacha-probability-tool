@@ -8,6 +8,7 @@ public sealed class MainForm : Form
 {
     private readonly StatisticsService statistics = new();
     private readonly ProjectFileService files = new();
+    private readonly CsvProjectService csvFiles = new();
     private readonly SettingsService settingsStore = new();
     private readonly JevApiService jev = new();
     private readonly TextBox nameBox = new() { Dock = DockStyle.Fill };
@@ -46,6 +47,9 @@ public sealed class MainForm : Form
         fileMenu.DropDownItems.Add("開く", null, async (_, _) => await OpenAsync());
         fileMenu.DropDownItems.Add("上書き保存", null, async (_, _) => await SaveAsync(false));
         fileMenu.DropDownItems.Add("名前を付けて保存", null, async (_, _) => await SaveAsync(true));
+        fileMenu.DropDownItems.Add(new ToolStripSeparator());
+        fileMenu.DropDownItems.Add("CSVを読み込む", null, (_, _) => ImportCsv());
+        fileMenu.DropDownItems.Add("CSVへ書き出す", null, (_, _) => ExportCsv());
         fileMenu.DropDownItems.Add("終了", null, (_, _) => Close());
         var configMenu = new ToolStripMenuItem("設定");
         configMenu.DropDownItems.Add("Jev API設定", null, (_, _) => EditSettings());
@@ -263,14 +267,46 @@ public sealed class MainForm : Form
         try
         {
             var project = await files.LoadAsync(dialog.FileName);
-            loading = true; nameBox.Text = project.GachaName; drawsBox.Value = project.TotalDraws;
-            categories.Rows.Clear();
-            foreach (var c in project.Categories) categories.Rows.Add(c.Name, c.ProbabilityPercent, c.ActualCount, c.Wanted, c.GroupName);
-            currentPath = dialog.FileName; lastJev = project.LastJevAnalysis;
-            currentReport = statistics.Calculate(project);
-            loading = false; dirty = false; UpdateTitle(); UpdateTotals(); DisplayStatistics(); DisplayJev(); status.Text = "ファイルを開きました。";
+            LoadProject(project, dialog.FileName, false);
+            status.Text = "ファイルを開きました。";
         }
         catch (Exception ex) { loading = false; MessageBox.Show(this, ex.Message, "読込エラー"); }
+    }
+
+    private void ImportCsv()
+    {
+        if (!ConfirmDiscard()) return;
+        using var dialog = new OpenFileDialog { Filter = "CSV (*.csv)|*.csv" };
+        if (dialog.ShowDialog(this) != DialogResult.OK) return;
+        try
+        {
+            LoadProject(csvFiles.Import(dialog.FileName), null, true);
+            status.Text = "CSVを読み込みました。JSON形式で保存すると編集内容を保持できます。";
+        }
+        catch (Exception ex) { loading = false; MessageBox.Show(this, ex.Message, "CSV読込エラー"); }
+    }
+
+    private void ExportCsv()
+    {
+        using var dialog = new SaveFileDialog { Filter = "CSV (*.csv)|*.csv", DefaultExt = "csv", AddExtension = true };
+        if (dialog.ShowDialog(this) != DialogResult.OK) return;
+        try { csvFiles.Export(dialog.FileName, ReadProject()); status.Text = "CSVを書き出しました。"; }
+        catch (Exception ex) { MessageBox.Show(this, ex.Message, "CSV書出エラー"); }
+    }
+
+    private void LoadProject(GachaProject project, string? path, bool markDirty)
+    {
+        loading = true;
+        try
+        {
+            nameBox.Text = project.GachaName; drawsBox.Value = project.TotalDraws;
+            categories.Rows.Clear();
+            foreach (var c in project.Categories) categories.Rows.Add(c.Name, c.ProbabilityPercent, c.ActualCount, c.Wanted, c.GroupName);
+            currentPath = path; lastJev = project.LastJevAnalysis;
+            currentReport = statistics.Calculate(project);
+        }
+        finally { loading = false; }
+        dirty = markDirty; UpdateTitle(); UpdateTotals(); DisplayStatistics(); DisplayJev();
     }
 
     private async Task<bool> SaveAsync(bool saveAs)

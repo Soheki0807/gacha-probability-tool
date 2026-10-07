@@ -40,3 +40,21 @@ try
 }
 finally { File.Delete(file); }
 Console.WriteLine("Statistics and file roundtrip: OK");
+
+var csvProject = new GachaProject
+{
+    GachaName = "ガチャ,第\"一\"弾", TotalDraws = 10,
+    Categories = [
+        new() { Name = "★5\nキャラA", ProbabilityPercent = 0.3, ActualCount = 1, Wanted = true, GroupName = "最高,レア" },
+        new() { Name = "その他", ProbabilityPercent = 99.7, ActualCount = 9 }
+    ]
+};
+var csvService = new CsvProjectService();
+var csv = csvService.Serialize(csvProject);
+var csvLoaded = csvService.Deserialize("\uFEFF" + csv);
+if (csvLoaded.GachaName != csvProject.GachaName || csvLoaded.Categories[0].Name != csvProject.Categories[0].Name ||
+    csvLoaded.Categories[0].GroupName != csvProject.Categories[0].GroupName || !csvLoaded.Categories[0].Wanted)
+    throw new Exception("CSV roundtrip mismatch");
+try { csvService.Deserialize(csv.Replace("99.7", "not-a-number")); throw new Exception("Invalid CSV was accepted"); }
+catch (InvalidDataException) { }
+Console.WriteLine("CSV roundtrip and validation: OK");

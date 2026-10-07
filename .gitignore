@@ -8,3 +8,4 @@ work/
 *.gacha
 settings.json
 outputs/*.zip
+node_modules/

@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../Models/GachaProject.cs" Link="Models/GachaProject.cs" />
+    <Compile Include="../Services/StatisticsService.cs" Link="Services/StatisticsService.cs" />
+    <Compile Include="../Services/JevApiService.cs" Link="Services/JevApiService.cs" />
+    <Content Update="wwwroot\**" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

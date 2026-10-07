@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>ガチャ確率検証ツール Web版</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <div class="shell">
+    <header class="site-header">
+      <div>
+        <p class="eyebrow">GACHA PROBABILITY TOOL</p>
+        <h1>ガチャ確率検証ツール</h1>
+        <p class="subtitle">排出結果を統計で確認し、必要なときだけJevへ判定を依頼します。</p>
+      </div>
+      <span class="version">Web版</span>
+    </header>
+
+    <main>
+      <section class="panel" aria-labelledby="input-heading">
+        <div class="section-head">
+          <div><p class="eyebrow">01 / INPUT</p><h2 id="input-heading">入力データ</h2></div>
+          <span id="save-state" class="state-pill">未保存</span>
+        </div>
+        <div class="basic-grid">
+          <label>ガチャ名<input id="gacha-name" type="text" autocomplete="off" placeholder="例：ゲームA ピックアップ"></label>
+          <label>総ガチャ回数<input id="total-draws" type="number" min="0" max="2147483647" step="1" value="500" inputmode="numeric"></label>
+        </div>
+        <div class="table-heading"><h3>排出カテゴリ</h3><button id="add-category" type="button" class="button subtle">＋ カテゴリ追加</button></div>
+        <div class="table-scroll">
+          <table class="edit-table">
+            <thead><tr><th>名称</th><th>設定確率 %</th><th>排出数</th><th>欲しい</th><th>グループ</th><th><span class="sr-only">削除</span></th></tr></thead>
+            <tbody id="category-body"></tbody>
+          </table>
+        </div>
+        <div id="totals" class="totals" aria-live="polite"></div>
+        <div class="toolbar">
+          <button id="calculate" type="button" class="button primary">確率計算</button>
+          <button id="new-project" type="button" class="button subtle">新規</button>
+          <button id="import-file" type="button" class="button subtle">CSV / JSON 読込</button>
+          <button id="export-csv" type="button" class="button subtle">CSV 書出</button>
+          <button id="export-json" type="button" class="button subtle">JSON 保存</button>
+          <input id="file-input" type="file" accept=".csv,.json,.gacha,text/csv,application/json" hidden>
+        </div>
+      </section>
+
+      <section class="panel" aria-labelledby="statistics-heading">
+        <div class="section-head"><div><p class="eyebrow">02 / STATISTICS</p><h2 id="statistics-heading">統計解析</h2></div><span class="section-note">二項分布による数学的確率</span></div>
+        <div id="stat-placeholder" class="placeholder">「確率計算」を押すと結果を表示します。</div>
+        <div id="stat-content" hidden>
+          <div class="table-scroll"><table class="result-table"><thead><tr><th>種別</th><th>名称</th><th>設定</th><th>実測</th><th>期待数</th><th>実績</th><th>片側確率</th><th>評価</th></tr></thead><tbody id="result-body"></tbody></table></div>
+          <div id="details" class="details"></div>
+        </div>
+      </section>
+
+      <section class="panel ai-panel" aria-labelledby="jev-heading">
+        <div class="section-head"><div><p class="eyebrow">03 / AI JUDGEMENT</p><h2 id="jev-heading">Jev AI判定</h2></div><span class="section-note">Noul値は数学的確率ではありません</span></div>
+        <p class="help-text">APIキーは判定のたびに入力してください。ブラウザ・サーバーの設定ファイルには保存しません。</p>
+        <div class="jev-controls"><label>Jev APIキー<input id="api-key" type="password" autocomplete="off" spellcheck="false" placeholder="APIキーを入力"></label><button id="analyze" type="button" class="button accent">Jev判定</button></div>
+        <div id="jev-output" class="jev-output" aria-live="polite"><p class="placeholder">判定結果はここに表示します。</p></div>
+      </section>
+    </main>
+    <div id="status" class="status" role="status" aria-live="polite">準備完了</div>
+    <footer>統計計算はアプリ側で実行します。Jevへは入力と計算済みの結果を送信します。</footer>
+  </div>
+</body>
+</html>

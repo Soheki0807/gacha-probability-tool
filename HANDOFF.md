@@ -8,11 +8,14 @@
 - Jev実通信はAPIキーがないため未検証。
 - 非公開GitHubリポジトリ: https://github.com/hayashi884S/gacha-probability-tool （mainへpush済み）。
 - v1.0.0のWindows x64自己完結型単一exeとzipをpublish・起動確認後、GitHub Releasesへプレリリースとして登録済み: https://github.com/hayashi884S/gacha-probability-tool/releases/tag/v1.0.0
+- Windows版にCSV入出力を追加。Web版を`Web/`に追加し、ローカルサーバーで統計・CSV/JSON・Jev判定を利用できる構成にした。Web版はAPIキーを毎回入力し、保存しない。
+- v1.1.0向けにWindows版とローカルWeb版の自己完結型exeをpublish・起動確認済み。CSV往復テストとWeb画面・統計APIの動作確認済み。Release登録予定。
 
 ## 次にやること
 
 - 利用者のAPIキーで接続テストと判定結果表示を確認。
 - UIの実操作確認と必要な配置調整。
+- GitHub Pages単独ではJev APIのCORS制限により全機能を公開できない。ユーザー希望に従い、Web版はローカル実行を採用。
 - 別PCで作業を始める場合は上記GitHubリポジトリをcloneし、既存checkoutではpullしてから作業する。
 
 ## Notion同期
