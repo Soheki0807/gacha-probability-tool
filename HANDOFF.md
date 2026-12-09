@@ -38,5 +38,5 @@
 
 - `Web/wwwroot/statistics.js` にC#統計サービスと同じ二項分布計算を実装。静的配信ではブラウザ内で計算し、ローカルWeb版では従来のC# APIを利用。
 - GitHub PagesではJev判定を無効化。TypeSafe APIへのPagesオリジンからの事前確認は `400 Disallowed CORS origin` だった。
-- `.github/workflows/pages.yml` で `Web/wwwroot` を公開する。実際の公開URLとAction結果は作業終了時に確認する。
-- `npm --prefix Web test` は5件成功。静的プレビューで入力、カテゴリ追加、統計計算、Jev欄の無効化を確認。Jev実通信はAPIキー未提供のため未確認。
+- `.github/workflows/pages.yml` で `Web/wwwroot` を公開。公開URL: https://hayashi884s.github.io/gacha-probability-tool/ 。GitHub Actionsのビルド・デプロイ成功と公開ページの統計計算を確認。
+- `npm --prefix Web test` は5件成功。C#統計テスト、両Releaseビルド成功（NuGet脆弱性データ取得警告あり）。静的プレビューと公開ページで入力、カテゴリ追加、統計計算、Jev欄の無効化を確認。ローカルWeb APIのGET 405、POST計算成功も確認。Jev実通信はAPIキー未提供のため未確認。
