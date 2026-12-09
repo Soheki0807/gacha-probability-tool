@@ -14,7 +14,7 @@
       <div>
         <p class="eyebrow">GACHA PROBABILITY TOOL</p>
         <h1>ガチャ確率検証ツール</h1>
-        <p class="subtitle">排出結果を統計で確認し、必要なときだけJevへ判定を依頼します。</p>
+        <p id="site-description" class="subtitle">排出結果を統計で確認し、必要なときだけJevへ判定を依頼します。</p>
       </div>
       <span class="version">Web版</span>
     </header>
@@ -58,8 +58,8 @@
 
       <section class="panel ai-panel" aria-labelledby="jev-heading">
         <div class="section-head"><div><p class="eyebrow">03 / AI JUDGEMENT</p><h2 id="jev-heading">Jev AI判定</h2></div><span class="section-note">Noul値は数学的確率ではありません</span></div>
-        <p class="help-text">APIキーは判定のたびに入力してください。ブラウザ・サーバーの設定ファイルには保存しません。</p>
-        <div class="jev-controls"><label>Jev APIキー<input id="api-key" type="password" autocomplete="off" spellcheck="false" placeholder="APIキーを入力"></label><button id="analyze" type="button" class="button accent">Jev判定</button></div>
+        <p id="jev-help" class="help-text">APIキーは判定のたびに入力してください。ブラウザ・サーバーの設定ファイルには保存しません。</p>
+        <div class="jev-controls"><label>Jev APIキー<input id="api-key" type="password" autocomplete="off" spellcheck="false" placeholder="APIキーを入力" disabled></label><button id="analyze" type="button" class="button accent" disabled>Jev判定</button></div>
         <div id="jev-output" class="jev-output" aria-live="polite"><p class="placeholder">判定結果はここに表示します。</p></div>
       </section>
     </main>

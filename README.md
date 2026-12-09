@@ -1,6 +1,6 @@
 # ガチャ確率検証ツール
 
-.NET 8 / WinForms のWindowsデスクトップ版と、ブラウザで操作するローカルWeb版があります。カテゴリ、欲しい対象、グループの期待値・実測率・二項分布片側確率をC#の共通サービスで計算します。Jev AI判定は別枠に表示し、数学的確率とは区別します。
+.NET 8 / WinForms のWindowsデスクトップ版、Jev判定も使えるローカルWeb版、統計計算とCSV/JSON入出力を使えるGitHub Pages版があります。デスクトップ版とローカルWeb版はC#の共通サービス、Pages版はブラウザ内で期待値・実測率・二項分布片側確率を計算します。Jev AI判定は数学的確率とは区別します。
 
 ## 起動
 
@@ -20,7 +20,11 @@ dotnet run --project Web/GachaProbabilityTool.Web.csproj
 
 Web版もカテゴリ編集、統計計算、CSV/JSON入出力、Jev判定に対応します。JevのAPIキーは判定ボタンを押すたびに入力し、判定後に入力欄を空にします。ブラウザの保存領域やサーバーの設定ファイルには保存しません。サーバーはこのPCのループバックアドレスにだけ待ち受けます。Jev判定時は入力データと計算済み結果をTypeSafe APIへ送信します。
 
-GitHub Pagesは静的サイトのみを配信でき、Jev APIは一般のWebページからの直接呼び出しをCORSで拒否するため、Web版全機能のGitHub Pages公開には対応していません。ソースコードはGitHubに保存し、Web版はローカルサーバーで起動します。
+## GitHub Pages版
+
+[ブラウザで開く](https://hayashi884s.github.io/gacha-probability-tool/)と、サーバーやインストールなしで統計計算、CSV/JSON入出力を使えます。計算はブラウザ内で実行します。入力データやAPIキーはGitHub Pagesへ送信しません。JSON保存・CSV書出は端末へのダウンロードです。
+
+GitHub PagesではJev APIへの直接通信がCORSで拒否されるため、Jev判定欄は無効です。Jev判定が必要な場合はローカルWeb版またはWindows版を使ってください。公開は `.github/workflows/pages.yml` が `Web/wwwroot` を配信します。
 
 ## 検証とビルド
 

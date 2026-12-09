@@ -1,4 +1,5 @@
 import { exportCsv, importCsv } from './csv.js';
+import { calculateReport } from './statistics.js';
 import { validateProject } from './validation.js';
 
 const $ = id => document.getElementById(id);
@@ -14,6 +15,7 @@ let dirty = false;
 let loading = false;
 let report = null;
 let lastJev = null;
+let localServer = false;
 
 function status(message, error = false) {
   $('status').textContent = message;
@@ -169,11 +171,27 @@ async function calculate() {
   try {
     const project = readProject();
     $('calculate').disabled = true; status('統計計算中...');
-    showReport(await request('api/calculate', project));
+    showReport(localServer ? await request('api/calculate', project) : calculateReport(project));
     status('統計計算が完了しました。');
     return project;
   } catch (error) { status(error.message, true); return null; }
   finally { $('calculate').disabled = false; }
+}
+
+async function detectServer() {
+  try {
+    const response = await fetch('api/calculate', { cache: 'no-store', credentials: 'omit' });
+    if (response.status !== 405) throw new Error('ローカルサーバーではありません。');
+    localServer = true;
+    $('api-key').disabled = false;
+    $('analyze').disabled = false;
+  } catch {
+    localServer = false;
+    $('api-key').disabled = true;
+    $('analyze').disabled = true;
+    $('jev-help').textContent = 'GitHub PagesではJev APIへの直接通信が許可されていません。統計解析とCSV/JSON入出力を利用できます。Jev判定はローカルWeb版をご利用ください。';
+    $('site-description').textContent = '排出結果をブラウザ内で統計計算します。CSV・JSONの入出力にも対応します。';
+  }
 }
 
 function showJev(result) {
@@ -281,3 +299,4 @@ window.addEventListener('beforeunload', event => { if (dirty) { event.preventDef
 loading = true;
 addCategory({ name: '', probabilityPercent: 0, actualCount: 0 });
 loading = false; dirty = false; $('save-state').textContent = '新規'; updateTotals();
+detectServer();
